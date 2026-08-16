@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html prefix="og: https://ogp.me/ns#" class="mdui-theme-dark" data-theme="dark">
 <head>
+  <script>
+    /* 防主题闪烁：在 CSS 应用前同步本地保存的主题到 <html> 类名 */
+    (function () {
+      try {
+        var saved = localStorage.getItem('mdui-theme');
+        var theme = saved || 'dark' || 'dark';
+        var dark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var html = document.documentElement;
+        html.classList.remove('mdui-theme-light', 'mdui-theme-dark', 'mdui-theme-auto');
+        html.classList.add(dark ? 'mdui-theme-dark' : 'mdui-theme-light');
+        html.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
   <meta http-equiv="content-type" content="text/html; charset=utf-8">
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport">
   <meta name="keywords" content="">
