@@ -90,7 +90,8 @@
     </mdui-top-app-bar>
 
     <!-- 桌面固定侧边导航 -->
-    <mdui-navigation-drawer close-on-overlay-click close-on-esc id="drawer">
+    
+<mdui-navigation-drawer close-on-overlay-click close-on-esc id="drawer" contained open>
   <div class="drawer-inner">
     <!-- 品牌区 -->
     <div class="drawer-brand">
@@ -231,7 +232,7 @@
           <div class="status-current-label">当前状态</div>
           <div class="status-current-text">正在打磨个人博客的门户首页</div>
           
-            <div class="status-current-date">2026-08-15 08:00:00</div>
+            <div class="status-current-date">2026-08-15</div>
           
         </div>
       
@@ -240,12 +241,12 @@
           
             <div class="status-item">
               <span class="status-item-text">完成了博客主题改造第一版</span>
-              <span class="status-item-date">2026-08-15 08:00:00</span>
+              <span class="status-item-date">2026-08-15</span>
             </div>
           
             <div class="status-item">
               <span class="status-item-text">开始使用 mdsuper 主题</span>
-              <span class="status-item-date">2026-08-10 08:00:00</span>
+              <span class="status-item-date">2026-08-10</span>
             </div>
           
         </div>
@@ -378,16 +379,13 @@
     const navigationDrawer = document.querySelector("#drawer");
     const mainlayout = document.querySelector("#main");
     const breakpointCondition = mdui.breakpoint();
+    // 桌面端：always_open 时无条件展开，切换页面后保持展开
     if (breakpointCondition.up('sm')) {
-      if (localStorage.getItem('navigationDrawer') == null) {
-        if ("true"=="true")localStorage.setItem('navigationDrawer', "true");
-      }
-      if ("true"=="true")navigationDrawer.setAttribute("open", (localStorage.getItem('navigationDrawer') == "true" ? true : false))
+      if ("true"=="true") navigationDrawer.setAttribute("open", true);
     }
     const menuBtn = document.querySelector("#menu-btn");
     menuBtn.addEventListener("click", () => {
       navigationDrawer.open = !navigationDrawer.open;
-      if ("true"=="true")localStorage.setItem('navigationDrawer', navigationDrawer.open.toString());
     });
 
     // ===== 搜索对话框 =====
@@ -402,6 +400,24 @@
   
 <script src="/js/prism.js"></script>
 
+  
+<script src="/js/katex.min.js"></script>
+
+  
+<script src="/js/katex-auto-render.min.js"></script>
+
+  <script>
+    // KaTeX 公式渲染（$...$ 行内，$$...$$ 块级；自动跳过代码块）
+    if (window.katex && window.renderMathInElement) {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  </script>
 </body>
 
 </html>

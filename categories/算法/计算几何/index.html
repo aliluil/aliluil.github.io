@@ -23,7 +23,7 @@
   <meta name="generator" content="Hexo 8.1.2">
     <meta property="og:type" content="website">
 <meta property="og:title" content="iluil">
-<meta property="og:url" content="https://aliluil.github.io/categories/%E7%AE%97%E6%B3%95-%E8%AE%A1%E7%AE%97%E5%87%A0%E4%BD%95/index.html">
+<meta property="og:url" content="https://aliluil.github.io/categories/%E7%AE%97%E6%B3%95/%E8%AE%A1%E7%AE%97%E5%87%A0%E4%BD%95/index.html">
 <meta property="og:site_name" content="iluil">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:author" content="iluil">
@@ -90,7 +90,8 @@
     </mdui-top-app-bar>
 
     <!-- 桌面固定侧边导航 -->
-    <mdui-navigation-drawer close-on-overlay-click close-on-esc id="drawer">
+    
+<mdui-navigation-drawer close-on-overlay-click close-on-esc id="drawer" contained open>
   <div class="drawer-inner">
     <!-- 品牌区 -->
     <div class="drawer-brand">
@@ -180,7 +181,7 @@
 
 <article class="page-shell">
   <header class="page-header">
-    <h1 class="page-title">分类：[算法, 计算几何]</h1>
+    <h1 class="page-title">分类：计算几何</h1>
     <p class="page-subtitle">1 篇文章</p>
   </header>
 
@@ -193,12 +194,14 @@
     <div class="post-short-meta">
       <span class="post-date">
         <mdui-icon name="date_range" style="vertical-align: text-bottom;font-size: 16px;"></mdui-icon>
-        2026-08-24 00:00:00
+        2026-08-24
       </span>
       
         <span class="post-short-meta-item">
           
-            <a href="/categories/%E7%AE%97%E6%B3%95-%E8%AE%A1%E7%AE%97%E5%87%A0%E4%BD%95/">[算法, 计算几何]</a>
+            <a href="/categories/%E7%AE%97%E6%B3%95/">算法</a>
+          
+            <a href="/categories/%E7%AE%97%E6%B3%95/%E8%AE%A1%E7%AE%97%E5%87%A0%E4%BD%95/">计算几何</a>
           
         </span>
       
@@ -220,10 +223,10 @@
     </div>
     <p class="post-short-excerpt">
       
-        题意平面上有 $n$ 个与坐标轴平行的矩形，每个矩形由左下角 $(x_{1},y_{1})$ 和右上角 $(x_{2},y_{2})$ 确定。求这些矩形并集的总面积（重叠部分只算一次）。
+        题意平面上有 $n$ 个与坐标轴平行的矩形，每个矩形由左下角 $(x_1,y_1)$ 和右上角 $(x_2,y_2)$ 确定。求这些矩形并集的总面积（重叠部分只算一次）。
 数据范围
-$1\le n\le 1e5$  
-...
+$1\le n\le 10^5$  
+坐标范围大，需...
       
     </p>
   </div>
@@ -237,7 +240,7 @@ $1\le n\le 1e5$
 
   <script>
     let title = document.getElementsByTagName('title')[0];
-    title.textContent="分类 [算法, 计算几何] - iluil"
+    title.textContent="分类 计算几何 - iluil"
 </script>
 
 
@@ -333,16 +336,13 @@ $1\le n\le 1e5$
     const navigationDrawer = document.querySelector("#drawer");
     const mainlayout = document.querySelector("#main");
     const breakpointCondition = mdui.breakpoint();
+    // 桌面端：always_open 时无条件展开，切换页面后保持展开
     if (breakpointCondition.up('sm')) {
-      if (localStorage.getItem('navigationDrawer') == null) {
-        if ("true"=="true")localStorage.setItem('navigationDrawer', "true");
-      }
-      if ("true"=="true")navigationDrawer.setAttribute("open", (localStorage.getItem('navigationDrawer') == "true" ? true : false))
+      if ("true"=="true") navigationDrawer.setAttribute("open", true);
     }
     const menuBtn = document.querySelector("#menu-btn");
     menuBtn.addEventListener("click", () => {
       navigationDrawer.open = !navigationDrawer.open;
-      if ("true"=="true")localStorage.setItem('navigationDrawer', navigationDrawer.open.toString());
     });
 
     // ===== 搜索对话框 =====
@@ -357,6 +357,24 @@ $1\le n\le 1e5$
   
 <script src="/js/prism.js"></script>
 
+  
+<script src="/js/katex.min.js"></script>
+
+  
+<script src="/js/katex-auto-render.min.js"></script>
+
+  <script>
+    // KaTeX 公式渲染（$...$ 行内，$$...$$ 块级；自动跳过代码块）
+    if (window.katex && window.renderMathInElement) {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  </script>
 </body>
 
 </html>

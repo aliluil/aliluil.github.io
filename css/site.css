@@ -449,6 +449,167 @@ body {
 .post h3 { font-size: 17px; }
 .post h4 { font-size: 15px; }
 
+/* 章节标题（h3/h4）：左侧绿色指示条，用于题解等长文分区 */
+.post h3,
+.post h4 {
+  padding-left: 12px;
+  border-left: 3px solid var(--portal-primary);
+  border-radius: 2px;
+}
+
+/* ---------- 文章目录（TOC，折叠式） ---------- */
+.post-toc {
+  background-color: var(--portal-surface-2);
+  border: var(--portal-border);
+  border-radius: var(--portal-radius-sm);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.post-toc-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--portal-text);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.post-toc-title::-webkit-details-marker {
+  display: none;
+}
+
+.post-toc-title:hover {
+  background-color: rgb(var(--mdui-color-surface-container-high));
+}
+
+.post-toc-title-icon {
+  color: var(--portal-primary);
+}
+
+.post-toc-arrow {
+  margin-left: auto;
+  color: var(--portal-text-secondary);
+  transition: transform 0.2s ease;
+}
+
+.post-toc[open] .post-toc-arrow {
+  transform: rotate(180deg);
+}
+
+.post-toc-body {
+  padding: 4px 16px 14px;
+  border-top: var(--portal-border);
+}
+
+.post-toc .toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-toc .toc-item {
+  margin: 0;
+}
+
+.post-toc .toc-link {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 10px;
+  margin: 1px -10px;
+  border-radius: 10px;
+  color: var(--portal-text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.7;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.post-toc .toc-link:hover {
+  background-color: rgb(var(--mdui-color-surface-container-high));
+  color: var(--portal-text);
+}
+
+.post-toc .toc-number {
+  color: var(--portal-primary);
+  font-weight: 500;
+  font-size: 12px;
+  min-width: 1.4em;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.post-toc .toc-child {
+  list-style: none;
+  padding-left: 20px;
+}
+
+/* 平滑滚动到锚点 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- 代码块 ---------- */
+.post pre {
+  border-radius: var(--portal-radius-sm);
+  padding: 16px;
+  overflow-x: auto;
+  position: relative;
+  border: var(--portal-border);
+}
+
+.post pre::after {
+  content: attr(data-language);
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
+.post pre code {
+  background: transparent;
+}
+
+/* ---------- 行内公式（KaTeX）与中文正文协调 ---------- */
+.post .katex {
+  font-size: 1em;          /* 与正文同字号（KaTeX 默认 1.21em 偏大） */
+  vertical-align: -0.08em; /* 修正基线，与中文正文对齐 */
+}
+
+.post .katex-display {
+  font-size: 1em;
+  vertical-align: baseline;
+}
+
+/* ---------- 行内代码：精致标签样式，避免与中文割裂 ---------- */
+.post :not(pre) > code {
+  font-family: var(--mdui-font-family-code, Consolas, Monaco, 'Courier New', monospace);
+  font-size: 0.88em;
+  background-color: var(--portal-surface-2);
+  color: var(--portal-primary);
+  padding: 2px 7px;
+  border-radius: 7px;
+  border: var(--portal-border);
+  white-space: nowrap;
+}
+
+/* 代码块内行号（若有）与内容行 */
+.post pre .line {
+  display: inline-block;
+  min-width: 2em;
+}
+
 /* ---------- 标签 / 分类 网格 ---------- */
 .tag-grid,
 .category-grid {
@@ -512,6 +673,21 @@ body {
 /* ---------- 桌面侧边导航 ---------- */
 mdui-navigation-drawer::part(panel) {
   width: 300px;
+  /* 禁用抽屉面板过渡动画：切换页面/打开关闭均为瞬时，避免"收起-弹出"动画 */
+  transition: none !important;
+}
+
+/* 内容区位置固定：不依赖 mdui-layout 的 JS 布局时序，首帧即在侧栏右侧 */
+@media (min-width: 840px) {
+  #main {
+    padding-left: 360px !important;
+  }
+}
+
+@media (max-width: 839px) {
+  #main {
+    padding-left: 0 !important;
+  }
 }
 
 .drawer-inner {
@@ -592,6 +768,10 @@ mdui-navigation-drawer::part(panel) {
 @media (max-width: 839px) {
   #mobile-nav {
     display: flex;
+  }
+  /* 移动端隐藏侧边抽屉（使用底部导航），避免加载时 modal 展开闪烁 */
+  #drawer {
+    display: none !important;
   }
 }
 

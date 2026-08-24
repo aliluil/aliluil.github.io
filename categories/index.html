@@ -90,7 +90,8 @@
     </mdui-top-app-bar>
 
     <!-- 桌面固定侧边导航 -->
-    <mdui-navigation-drawer close-on-overlay-click close-on-esc id="drawer">
+    
+<mdui-navigation-drawer close-on-overlay-click close-on-esc id="drawer" contained open>
   <div class="drawer-inner">
     <!-- 品牌区 -->
     <div class="drawer-brand">
@@ -176,16 +177,22 @@
 
     <mdui-layout-main style="min-height: 100vh;" id="main">
       <div id="content">
-        <article class="page-shell">
+        
+<article class="page-shell">
   <header class="page-header">
     <h1 class="page-title">分类</h1>
-    <p class="page-subtitle">1 个分类</p>
+    <p class="page-subtitle">2 个分类</p>
   </header>
 
   <div class="category-grid">
     
-      <mdui-card clickable href="/categories/%E7%AE%97%E6%B3%95-%E8%AE%A1%E7%AE%97%E5%87%A0%E4%BD%95/" variant="filled" class="category-card">
-        <div class="category-card-name">[算法, 计算几何]</div>
+      <mdui-card clickable href="/categories/%E7%AE%97%E6%B3%95/" variant="filled" class="category-card">
+        <div class="category-card-name">算法</div>
+        <div class="category-card-count">1 篇文章</div>
+      </mdui-card>
+    
+      <mdui-card clickable href="/categories/%E7%AE%97%E6%B3%95/%E8%AE%A1%E7%AE%97%E5%87%A0%E4%BD%95/" variant="filled" class="category-card">
+        <div class="category-card-name">算法 / 计算几何</div>
         <div class="category-card-count">1 篇文章</div>
       </mdui-card>
     
@@ -284,16 +291,13 @@
     const navigationDrawer = document.querySelector("#drawer");
     const mainlayout = document.querySelector("#main");
     const breakpointCondition = mdui.breakpoint();
+    // 桌面端：always_open 时无条件展开，切换页面后保持展开
     if (breakpointCondition.up('sm')) {
-      if (localStorage.getItem('navigationDrawer') == null) {
-        if ("true"=="true")localStorage.setItem('navigationDrawer', "true");
-      }
-      if ("true"=="true")navigationDrawer.setAttribute("open", (localStorage.getItem('navigationDrawer') == "true" ? true : false))
+      if ("true"=="true") navigationDrawer.setAttribute("open", true);
     }
     const menuBtn = document.querySelector("#menu-btn");
     menuBtn.addEventListener("click", () => {
       navigationDrawer.open = !navigationDrawer.open;
-      if ("true"=="true")localStorage.setItem('navigationDrawer', navigationDrawer.open.toString());
     });
 
     // ===== 搜索对话框 =====
@@ -308,6 +312,24 @@
   
 <script src="/js/prism.js"></script>
 
+  
+<script src="/js/katex.min.js"></script>
+
+  
+<script src="/js/katex-auto-render.min.js"></script>
+
+  <script>
+    // KaTeX 公式渲染（$...$ 行内，$$...$$ 块级；自动跳过代码块）
+    if (window.katex && window.renderMathInElement) {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  </script>
 </body>
 
 </html>
