@@ -21,13 +21,11 @@
   <meta name="description" content="">
   <meta name="author" content="iluil">
   <meta name="generator" content="Hexo 8.1.2">
-    <meta property="og:type" content="article">
+    <meta property="og:type" content="website">
 <meta property="og:title" content="iluil">
-<meta property="og:url" content="https://aliluil.github.io/2026/08/17/%E6%9C%AA%E5%91%BD%E5%90%8D/index.html">
+<meta property="og:url" content="https://aliluil.github.io/tags/%E7%BA%BF%E6%AE%B5%E6%A0%91/index.html">
 <meta property="og:site_name" content="iluil">
 <meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2026-08-17T08:26:34.905Z">
-<meta property="article:modified_time" content="2026-08-17T08:26:34.905Z">
 <meta property="article:author" content="iluil">
 <meta name="twitter:card" content="summary">
       <link rel="icon" href="/images/favicon.png">
@@ -138,7 +136,7 @@
         <div class="drawer-section-label">更多</div>
         
           <mdui-list-item rounded icon="sell" href="/tags"
-             rel="next">
+            active rel="next">
             标签
           </mdui-list-item>
         
@@ -178,50 +176,70 @@
 
     <mdui-layout-main style="min-height: 100vh;" id="main">
       <div id="content">
-        <article class="page-shell">
-  <div class="portal-card post-card">
-    <div class="portal-card-body">
-      <div class="mdui-prose post" id="post-all">
-        <h1 class="post-title"></h1>
-        <div class="post-meta">
-          <span class="post-date">
-            <mdui-icon name="date_range" style="vertical-align: text-bottom;font-size: 18px;"></mdui-icon>
-            2026-08-17 16:26:34 &nbsp; <mdui-icon name="update"
-                style="vertical-align: text-bottom;font-size: 18px;"></mdui-icon>
-              2026-08-17 16:26:34
-          </span>
-          
-          
-        </div>
-
-        <!-- photos gallery -->
         
 
-        <!-- content -->
-        
-      </div>
-    </div>
-  </div>
-</article>
-<script>
-  const $ = mdui.$;
-  $("#post-all").find("img").each((index, ele) => {
-    $(ele).replaceWith(`<a data-src="${$(ele).prop("src")}" class="fancybox-enabled" data-fancybox="picture" data-caption="${$(ele).prop("alt")}">${ele.outerHTML}</a>`)
-  });
-  Fancybox.bind(".fancybox-enabled", {
-    on: {
-      ready: () => {
-        $("mdui-top-app-bar").addClass("invisible")
-      }, close: () => {
-        $("mdui-top-app-bar").removeClass("invisible")
-      }
-    }
-  });
+<article class="page-shell">
+  <header class="page-header">
+    <h1 class="page-title">标签：线段树</h1>
+    <p class="page-subtitle">1 篇文章</p>
+  </header>
+
+  <div class="post-list">
+    
+      <mdui-card clickable variant="filled" href="/2026/08/24/%E6%B4%9B%E8%B0%B7P5490/" class="post-short-card">
   
-</script>
+  <div class="post-short-body">
+    <h2 class="post-short-title">洛谷P5490【模板】扫描线（矩形面积并）题解</h2>
+    <div class="post-short-meta">
+      <span class="post-date">
+        <mdui-icon name="date_range" style="vertical-align: text-bottom;font-size: 16px;"></mdui-icon>
+        2026-08-24 00:00:00
+      </span>
+      
+        <span class="post-short-meta-item">
+          
+            <a href="/categories/%E7%AE%97%E6%B3%95-%E8%AE%A1%E7%AE%97%E5%87%A0%E4%BD%95/">[算法, 计算几何]</a>
+          
+        </span>
+      
+      
+        <span class="post-short-meta-item">
+          
+            <a href="/tags/%E7%AE%97%E6%B3%95/">算法</a>
+          
+            <a href="/tags/%E8%AE%A1%E7%AE%97%E5%87%A0%E4%BD%95/">计算几何</a>
+          
+            <a href="/tags/%E7%BA%BF%E6%AE%B5%E6%A0%91/">线段树</a>
+          
+            <a href="/tags/%E7%A6%BB%E6%95%A3%E5%8C%96/">离散化</a>
+          
+            <a href="/tags/%E6%B4%9B%E8%B0%B7%E9%A2%98%E8%A7%A3/">洛谷题解</a>
+          
+        </span>
+      
+    </div>
+    <p class="post-short-excerpt">
+      
+        题意平面上有 $n$ 个与坐标轴平行的矩形，每个矩形由左下角 $(x_{1},y_{1})$ 和右上角 $(x_{2},y_{2})$ 确定。求这些矩形并集的总面积（重叠部分只算一次）。
+数据范围
+$1\le n\le 1e5$  
+...
+      
+    </p>
+  </div>
+</mdui-card>
 
     
-                    
+  </div>
+
+  
+</article>
+
+  <script>
+    let title = document.getElementsByTagName('title')[0];
+    title.textContent="标签 线段树 - iluil"
+</script>
+
 
       </div>
     </mdui-layout-main>
